@@ -19,9 +19,9 @@ public class AvailabilitySoapResponse
 
 public class AvailabilitySoapService : IAvailabilitySoapService
 {
-    private readonly CapacityGrpcClient _capacityClient;
+    private readonly ICapacityGrpcClient _capacityClient;
 
-    public AvailabilitySoapService(CapacityGrpcClient capacityClient)
+    public AvailabilitySoapService(ICapacityGrpcClient capacityClient)
     {
         _capacityClient = capacityClient;
     }

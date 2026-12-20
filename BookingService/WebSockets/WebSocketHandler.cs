@@ -11,12 +11,12 @@ namespace BookingService.WebSockets;
 public class WebSocketHandler
 {
     private readonly WebSocketConnectionManager _manager;
-    private readonly CapacityGrpcClient _capacityClient;
+    private readonly ICapacityGrpcClient _capacityClient;
     private readonly IConfiguration _configuration;
 
     public WebSocketHandler(
         WebSocketConnectionManager manager,
-        CapacityGrpcClient capacityClient,
+       ICapacityGrpcClient capacityClient,
         IConfiguration configuration)
     {
         _manager = manager;

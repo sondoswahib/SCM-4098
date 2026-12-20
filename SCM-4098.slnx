@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="BookingService/BookingService.csproj" />
+  <Project Path="SCM4098.Tests/SCM4098.Tests.csproj" />
   <Project Path="TicketCapacityService/TicketCapacityService.csproj" />
 </Solution>

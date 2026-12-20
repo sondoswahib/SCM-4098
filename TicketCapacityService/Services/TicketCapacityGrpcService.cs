@@ -38,38 +38,43 @@ public class TicketCapacityGrpcService : TicketCapacity.TicketCapacityBase
     }
 
     public override Task<TicketResponse> ReserveTickets(
-        TicketRequest request,
-        ServerCallContext context)
+    TicketRequest request,
+    ServerCallContext context)
+{
+    var success = _capacityManager.ReserveTickets(
+        request.ResourceId,
+        request.Quantity,
+        request.ReservationId);
+
+    var resource = _capacityManager.GetAvailability(request.ResourceId);
+
+    return Task.FromResult(new TicketResponse
     {
-        var success = _capacityManager.ReserveTickets(
-            request.ResourceId,
-            request.Quantity);
-
-        var resource = _capacityManager.GetAvailability(request.ResourceId);
-
-        return Task.FromResult(new TicketResponse
-        {
-            Success = success,
-            Message = success ? "Tickets reserved successfully." : "Reservation rejected.",
-            RemainingCapacity = resource?.AvailableCapacity ?? 0
-        });
-    }
-
+        Success = success,
+        Message = success
+            ? "Tickets reserved successfully."
+            : "Reservation rejected.",
+        RemainingCapacity = resource?.AvailableCapacity ?? 0
+    });
+}
     public override Task<TicketResponse> ReleaseTickets(
-        TicketRequest request,
-        ServerCallContext context)
+    TicketRequest request,
+    ServerCallContext context)
+{
+    var success = _capacityManager.ReleaseTickets(
+        request.ResourceId,
+        request.Quantity,
+        request.ReservationId);
+
+    var resource = _capacityManager.GetAvailability(request.ResourceId);
+
+    return Task.FromResult(new TicketResponse
     {
-        var success = _capacityManager.ReleaseTickets(
-            request.ResourceId,
-            request.Quantity);
-
-        var resource = _capacityManager.GetAvailability(request.ResourceId);
-
-        return Task.FromResult(new TicketResponse
-        {
-            Success = success,
-            Message = success ? "Tickets released successfully." : "Release rejected.",
-            RemainingCapacity = resource?.AvailableCapacity ?? 0
-        });
-    }
+        Success = success,
+        Message = success
+            ? "Tickets released successfully."
+            : "Release rejected.",
+        RemainingCapacity = resource?.AvailableCapacity ?? 0
+    });
+}
 }

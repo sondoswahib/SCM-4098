@@ -1,6 +1,6 @@
 syntax = "proto3";
 
-option csharp_namespace = "TicketCapacityService";
+option csharp_namespace = "BookingService.Grpc";
 
 package ticketcapacity;
 

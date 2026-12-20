@@ -14,12 +14,12 @@ namespace BookingService.Controllers;
 [Route("api/[controller]")]
 public class BookingsController : ControllerBase
 {
-    private readonly CapacityGrpcClient _capacityClient;
+    private readonly ICapacityGrpcClient _capacityClient;
     private readonly BookingStore _bookingStore;
     private readonly WebSocketConnectionManager _webSocketManager;
 
     public BookingsController(
-        CapacityGrpcClient capacityClient,
+        ICapacityGrpcClient capacityClient,
         BookingStore bookingStore,
         WebSocketConnectionManager webSocketManager)
     {

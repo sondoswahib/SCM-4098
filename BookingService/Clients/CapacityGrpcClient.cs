@@ -1,9 +1,9 @@
 using Grpc.Net.Client;
-using TicketCapacityService;
+using BookingService.Grpc;
 
 namespace BookingService.Clients;
 
-public class CapacityGrpcClient
+public class CapacityGrpcClient : ICapacityGrpcClient
 {
     private readonly TicketCapacity.TicketCapacityClient _client;
 

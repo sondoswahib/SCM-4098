@@ -21,7 +21,7 @@ builder.Services.AddSingleton<BookingStore>();
 builder.Services.AddOpenApi();
 
 // gRPC Client
-builder.Services.AddSingleton<CapacityGrpcClient>(serviceProvider =>
+builder.Services.AddSingleton<ICapacityGrpcClient>(serviceProvider =>
 {
     var address = builder.Configuration["GrpcSettings:Address"]
                   ?? "http://localhost:5250";

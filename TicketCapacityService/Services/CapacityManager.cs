@@ -6,6 +6,11 @@ public class CapacityManager
 {
     private readonly Dictionary<string, TicketResource> _resources = new();
 
+    private readonly Dictionary<string, (string ResourceId, int Quantity)>
+        _reservations = new();
+
+    private readonly object _lock = new();
+
     public CapacityManager()
     {
         AddResource("4098-R1", 4118);
@@ -25,37 +30,78 @@ public class CapacityManager
 
     public TicketResource? GetAvailability(string resourceId)
     {
-        _resources.TryGetValue(resourceId, out var resource);
-        return resource;
+        lock (_lock)
+        {
+            _resources.TryGetValue(resourceId, out var resource);
+            return resource;
+        }
     }
 
-    public bool ReserveTickets(string resourceId, int quantity)
+    public bool ReserveTickets(
+        string resourceId,
+        int quantity,
+        string reservationId)
     {
-        if (quantity <= 0)
-            return false;
+        lock (_lock)
+        {
+            if (string.IsNullOrWhiteSpace(reservationId) || quantity <= 0)
+                return false;
 
-        if (!_resources.TryGetValue(resourceId, out var resource))
-            return false;
+            if (!_resources.TryGetValue(resourceId, out var resource))
+                return false;
 
-        if (resource.AvailableCapacity < quantity)
-            return false;
+            if (resource.AvailableCapacity < quantity)
+                return false;
 
-        resource.AvailableCapacity -= quantity;
-        return true;
+            if (_reservations.TryGetValue(reservationId, out var existing))
+            {
+                if (existing.ResourceId != resourceId)
+                    return false;
+
+                _reservations[reservationId] =
+                    (resourceId, existing.Quantity + quantity);
+            }
+            else
+            {
+                _reservations[reservationId] = (resourceId, quantity);
+            }
+
+            resource.AvailableCapacity -= quantity;
+            return true;
+        }
     }
 
-    public bool ReleaseTickets(string resourceId, int quantity)
+    public bool ReleaseTickets(
+        string resourceId,
+        int quantity,
+        string reservationId)
     {
-        if (quantity <= 0)
-            return false;
+        lock (_lock)
+        {
+            if (string.IsNullOrWhiteSpace(reservationId) || quantity <= 0)
+                return false;
 
-        if (!_resources.TryGetValue(resourceId, out var resource))
-            return false;
+            if (!_resources.TryGetValue(resourceId, out var resource))
+                return false;
 
-        if (resource.AvailableCapacity + quantity > resource.InitialCapacity)
-            return false;
+            if (!_reservations.TryGetValue(reservationId, out var reservation))
+                return false;
 
-        resource.AvailableCapacity += quantity;
-        return true;
+            if (reservation.ResourceId != resourceId ||
+                quantity > reservation.Quantity)
+                return false;
+
+            resource.AvailableCapacity += quantity;
+
+            int remainingReserved = reservation.Quantity - quantity;
+
+            if (remainingReserved == 0)
+                _reservations.Remove(reservationId);
+            else
+                _reservations[reservationId] =
+                    (resourceId, remainingReserved);
+
+            return true;
+        }
     }
 }
