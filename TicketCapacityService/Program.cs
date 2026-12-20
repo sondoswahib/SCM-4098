@@ -6,10 +6,12 @@ var builder = WebApplication.CreateBuilder(args);
 // Configure HTTP/2 for gRPC
 builder.WebHost.ConfigureKestrel(options =>
 {
-    options.ListenAnyIP(8080, listenOptions =>
-    {
-        listenOptions.Protocols = HttpProtocols.Http2;
-    });
+    options.ListenAnyIP(
+        builder.Environment.IsDevelopment() ? 5250 : 8080,
+        listenOptions =>
+        {
+            listenOptions.Protocols = HttpProtocols.Http2;
+        });
 });
 
 // Register services

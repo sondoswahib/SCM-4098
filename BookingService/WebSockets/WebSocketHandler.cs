@@ -16,7 +16,7 @@ public class WebSocketHandler
 
     public WebSocketHandler(
         WebSocketConnectionManager manager,
-       ICapacityGrpcClient capacityClient,
+        ICapacityGrpcClient capacityClient,
         IConfiguration configuration)
     {
         _manager = manager;
