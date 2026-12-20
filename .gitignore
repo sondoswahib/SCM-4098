@@ -1,0 +1,21 @@
+# Build files
+**/bin/
+**/obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+appsettings.Development.json
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

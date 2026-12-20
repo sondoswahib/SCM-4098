@@ -1,0 +1,23 @@
+﻿{
+  "AssignmentNumber": 4098,
+  "Project": "Events",
+  "ServiceA": "BookingService",
+  "ServiceB": "TicketCapacityService",
+  "BusinessRule": {
+    "MaxSeatsPerBooking": 3
+  },
+  "Resources": [
+    {
+      "ResourceId": "4098-R1",
+      "InitialCapacity": 4118
+    },
+    {
+      "ResourceId": "4098-R2",
+      "InitialCapacity": 4123
+    },
+    {
+      "ResourceId": "4098-R3",
+      "InitialCapacity": 4128
+    }
+  ]
+}

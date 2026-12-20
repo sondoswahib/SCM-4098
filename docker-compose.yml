@@ -1,0 +1,30 @@
+﻿services:
+  ticketcapacityservice:
+    build:
+      context: .
+      dockerfile: TicketCapacityService/Dockerfile
+    container_name: ticketcapacityservice
+    environment:
+      ASPNETCORE_URLS: http://+:8080
+    ports:
+      - "5250:8080"
+
+  bookingservice:
+    build:
+      context: .
+      dockerfile: BookingService/Dockerfile
+    container_name: bookingservice
+    depends_on:
+      - ticketcapacityservice
+    environment:
+      ASPNETCORE_URLS: http://+:8080
+      GrpcSettings__Address: http://ticketcapacityservice:8080
+      Jwt__Issuer: SCM-4098
+      Jwt__Audience: BookingService
+      Jwt__SecretKey: ${JWT_SECRET}
+      DemoUsers__Admin__Username: ${ADMIN_USERNAME}
+      DemoUsers__Admin__Password: ${ADMIN_PASSWORD}
+      DemoUsers__Customer__Username: ${CUSTOMER_USERNAME}
+      DemoUsers__Customer__Password: ${CUSTOMER_PASSWORD}
+    ports:
+      - "5192:8080"
